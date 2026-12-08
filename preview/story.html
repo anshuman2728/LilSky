@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Story | LILSKY</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">Brand Identity &amp; Story</span>
+          <h1 class="serif-h1">A parent&apos;s thought behind LILSKY</h1>
+          <p class="serif-italic" style="font-size:1.45rem;margin:0.75rem 0 0;">
+            Made with love, chosen with care.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-pad">
+        <div class="container grid-2" style="align-items:start;">
+          <div class="panel-card">
+            <span class="eyebrow">From One Parent&apos;s Heart to Another</span>
+            <div id="story-paragraphs" style="margin-top:1.25rem;display:flex;flex-direction:column;gap:1.1rem;color:#354652;"></div>
+            <blockquote style="margin:1.75rem 0 0;padding-left:1rem;border-left:2px solid var(--sky-soft);font-family:var(--font-serif);font-style:italic;font-size:1.15rem;color:var(--sky-deep);">
+              From one parent to another, we&apos;re growing a little world of love, learning and creativity.
+            </blockquote>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:1.5rem;">
+            <div class="frame-card aspect-4-3">
+              <img src="/images/hero-lilsky.jpg" alt="LILSKY handcrafted wooden toys, felt creations, and organic cotton clothing" />
+            </div>
+            <div class="panel-card" style="background:var(--sky-mist);">
+              <span class="eyebrow" style="color:var(--sky-deep);">Brand Positioning</span>
+              <p style="font-family:var(--font-serif);font-size:1.15rem;color:var(--sky-deep);margin:0.5rem 0 0;font-weight:500;">
+                LILSKY is a sustainable kids&apos; lifestyle brand.
+              </p>
+              <p style="font-size:0.9rem;color:var(--body-ink);margin:0.5rem 0 0;">
+                Our common promise is thoughtful childhood products — from the toys children play with to the clothes they wear. This gives the brand room to grow into new categories while keeping one consistent identity.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="white-band">
+        <div class="container">
+          <div style="text-align:center;">
+            <span class="eyebrow">Words We Live By</span>
+            <h2 class="serif-h2">Little sentiments woven into every piece</h2>
+          </div>
+          <div id="slogan-cards" class="grid-3" style="margin-top:2.25rem;"></div>
+          <div style="margin-top:2.75rem;text-align:center;">
+            <a href="/collections" class="btn-primary">Explore the Collections →</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/data.js"></script>
+    <script>
+      window.renderLilskyChrome("/story");
+      document.getElementById("story-paragraphs").innerHTML = window.LILSKY.brand.parentStory
+        .map((p) => `<p style="margin:0;">${p}</p>`)
+        .join("");
+
+      document.getElementById("slogan-cards").innerHTML = window.LILSKY.brand.secondarySlogans
+        .map(
+          (s) => `
+        <div class="cat-card" style="text-align:center;padding:1.65rem 1.25rem;">
+          <p class="serif-italic" style="margin:0;color:var(--sky-deep);font-size:1.1rem;">&ldquo;${s}&rdquo;</p>
+        </div>`
+        )
+        .join("");
+    </script>
+  </body>
+</html>

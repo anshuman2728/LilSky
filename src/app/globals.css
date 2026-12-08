@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-sky-deep: #2F5C78;
+  --color-sky-brand: #3E7394;
+  --color-sky-soft: #6EA4C3;
+  --color-sky-mist: #ECF5FA;
+  --color-sky-border: #D4E6F1;
+  --color-linen: #FAF7F2;
+  --color-linen-deep: #F3EDE3;
+  --color-warm-wood: #C49A6C;
+  --color-ink: #1F2D37;
+  --color-muted: #5A6B78;
+
+  --font-serif: var(--font-fraunces), Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAF7F2;
+  color: #1F2D37;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #D4E6F1;
+  color: #1F2D37;
+}

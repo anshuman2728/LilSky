@@ -1,0 +1,8 @@
+preview
+preview-server.mjs
+*.bat
+*.ps1
+README.md
+.git
+node_modules
+.next

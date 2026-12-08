@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connect With Us | LILSKY</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">Connect With LILSKY</span>
+          <h1 class="serif-h1">Growing a little world together</h1>
+          <p style="margin:1rem auto 0;max-width:40rem;color:var(--body-ink);">
+            Whether you&apos;re a parent waiting for our first collection drop, looking for a personalised keepsake gift, or an artisan studio wanting to collaborate — we&apos;d love to hear from you.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-pad">
+        <div class="container" style="display:grid;gap:2.25rem;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start;">
+          <div style="display:flex;flex-direction:column;gap:1.15rem;">
+            <div class="panel-card" style="padding:1.5rem;">
+              <h2 style="font-family:var(--font-serif);font-size:1.2rem;color:var(--sky-deep);margin:0;">Early Launch Circle</h2>
+              <p style="font-size:0.875rem;color:var(--muted);margin:0.45rem 0 0;">
+                Be the first to know when LILSKY PLAY, CREATE, IMAGINE, CUSTOM, EVERYDAY, and CELEBRATE open for orders.
+              </p>
+            </div>
+            <div class="panel-card" style="padding:1.5rem;">
+              <h2 style="font-family:var(--font-serif);font-size:1.2rem;color:var(--sky-deep);margin:0;">Artisan &amp; Women Makers</h2>
+              <p style="font-size:0.875rem;color:var(--muted);margin:0.45rem 0 0;">
+                We welcome inquiries from local craft collectives, hand-embroidery studios, and sustainable textile makers.
+              </p>
+            </div>
+            <div class="panel-card" style="padding:1.5rem;background:var(--sky-mist);">
+              <h2 style="font-family:var(--font-serif);font-size:1.2rem;color:var(--sky-deep);margin:0;">
+                Welcome to LILSKY, a little world made with love.
+              </h2>
+              <p class="serif-italic" style="font-size:0.95rem;margin:0.45rem 0 0;">
+                Made with love, chosen with care.
+              </p>
+            </div>
+          </div>
+
+          <div id="contact-box" class="panel-card">
+            <form id="lilsky-contact-form">
+              <div style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+                <div>
+                  <label class="form-label" for="cname">Your Name *</label>
+                  <input class="form-input" id="cname" type="text" required placeholder="e.g. Ananya Sharma" />
+                </div>
+                <div>
+                  <label class="form-label" for="cemail">Email Address *</label>
+                  <input class="form-input" id="cemail" type="email" required placeholder="you@example.com" />
+                </div>
+              </div>
+              <div style="margin-top:1rem;">
+                <label class="form-label" for="ctopic">How Can We Connect?</label>
+                <select class="form-input" id="ctopic">
+                  <option>Launch Updates &amp; Early Access</option>
+                  <option>Custom / Personalised Gift Inquiry</option>
+                  <option>Artisan &amp; Women Craft Collaboration</option>
+                  <option>Wholesale &amp; Boutique Partnerships</option>
+                </select>
+              </div>
+              <div style="margin-top:1rem;">
+                <label class="form-label" for="cmsg">Your Note or Little One&apos;s Age / Interest</label>
+                <textarea class="form-input" id="cmsg" rows="4" placeholder="Tell us what collections caught your eye, custom gifting ideas, or how you'd like to collaborate..."></textarea>
+              </div>
+              <button type="submit" class="btn-primary" style="margin-top:1.35rem;">Send Note to LILSKY →</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/data.js"></script>
+    <script>
+      window.renderLilskyChrome("/contact");
+      const form = document.getElementById("lilsky-contact-form");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("cname").value.trim();
+        const email = document.getElementById("cemail").value.trim();
+        const topic = document.getElementById("ctopic").value;
+        if (!name || !email) return;
+        document.getElementById("contact-box").innerHTML = `
+          <div style="text-align:center;padding:1.5rem 1rem;background:var(--sky-mist);border-radius:1.25rem;">
+            <h3 style="font-family:var(--font-serif);font-size:1.6rem;color:var(--sky-deep);margin:0;">Thank you, ${name}!</h3>
+            <p style="font-size:0.9rem;color:var(--body-ink);max-width:26rem;margin:0.75rem auto 0;">
+              We&apos;ve noted your inquiry under <strong>${topic}</strong>. As LILSKY prepares to launch, we&apos;ll reach out to <strong>${email}</strong> with warmth and care.
+            </p>
+            <button type="button" class="btn-secondary" style="margin-top:1.25rem;" onclick="window.location.reload()">Send Another Note</button>
+          </div>`;
+      });
+    </script>
+  </body>
+</html>

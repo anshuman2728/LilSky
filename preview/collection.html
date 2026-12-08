@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Collection Lookbook | LILSKY</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main id="collection-detail"></main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/data.js"></script>
+    <script>
+      window.renderLilskyChrome("/collections");
+      const parts = window.location.pathname.split("/").filter(Boolean);
+      const querySlug = new URLSearchParams(window.location.search).get("slug");
+      const slug = querySlug || (parts[0] === "collections" ? parts[1] : null) || "lilsky-play";
+
+      const cols = window.LILSKY.collections;
+      const idx = Math.max(0, cols.findIndex((c) => c.slug === slug));
+      const c = cols[idx];
+      const prev = cols[(idx - 1 + cols.length) % cols.length];
+      const next = cols[(idx + 1) % cols.length];
+
+      document.title = `${c.name} | LILSKY`;
+      document.getElementById("collection-detail").innerHTML = `
+        <section class="hero-section" style="padding:2.5rem 0 3.75rem;">
+          <div class="container">
+            <a href="/collections" class="eyebrow" style="display:inline-flex;align-items:center;gap:0.4rem;">← All Collections</a>
+            <div class="hero-grid" style="margin-top:1.75rem;">
+              <div>
+                <span class="pill-strip">Collection ${c.code} • ${c.pillar}</span>
+                <h1 class="serif-h1">${c.name}</h1>
+                <p class="serif-italic" style="font-size:1.3rem;margin:0.65rem 0 0;">${c.tagline}</p>
+                <p style="margin:1.15rem 0 0;color:var(--body-ink);">${c.editorialIntro}</p>
+                <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:0.5rem;">
+                  ${c.materials
+                    .map(
+                      (m) =>
+                        `<span style="border-radius:9999px;border:1px solid var(--sky-border);background:var(--white);padding:0.4rem 0.9rem;font-size:0.75rem;font-weight:500;color:var(--sky-deep);">${m}</span>`
+                    )
+                    .join("")}
+                  <span style="border-radius:9999px;background:var(--linen-deep);padding:0.4rem 0.9rem;font-size:0.75rem;font-weight:500;color:#5A4632;">Ages: ${c.ageRange}</span>
+                </div>
+              </div>
+              <div class="frame-card aspect-4-3">
+                <img src="${c.image}" alt="${c.name}" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-pad">
+          <div class="container" style="display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start;">
+            <div>
+              <span class="eyebrow">Categories Included</span>
+              <ul style="list-style:none;padding:0;margin:1rem 0 0;display:flex;flex-direction:column;gap:0.75rem;color:var(--body-ink);font-size:0.9rem;">
+                ${c.categoriesCovered.map((cat) => `<li>✓ ${cat}</li>`).join("")}
+              </ul>
+              <div class="panel-card" style="background:var(--sky-mist);margin-top:1.75rem;">
+                <p style="font-family:var(--font-serif);font-size:1.15rem;color:var(--sky-deep);margin:0;">Interested in ${c.name}?</p>
+                <p style="font-size:0.875rem;color:var(--body-ink);margin:0.5rem 0 1rem;">
+                  Reach out to join the early launch list or inquire about custom gifting and small-batch availability.
+                </p>
+                <a href="/contact" class="btn-primary" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;">Request Early Preview →</a>
+              </div>
+            </div>
+
+            <div>
+              <span class="eyebrow">Lookbook Highlights</span>
+              <h2 class="serif-h2">Signature creations in this collection</h2>
+              <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:1.1rem;">
+                ${c.pieces
+                  .map(
+                    (p, i) => `
+                  <div class="panel-card" style="padding:1.5rem;">
+                    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem;align-items:center;">
+                      <span class="eyebrow" style="color:var(--sky-soft);font-size:0.7rem;">Piece 0${i + 1}</span>
+                      <span style="border-radius:9999px;background:var(--linen);padding:0.25rem 0.75rem;font-size:0.75rem;color:var(--muted);">${p.materialNote}</span>
+                    </div>
+                    <h3 style="font-family:var(--font-serif);font-size:1.25rem;color:var(--sky-deep);margin:0.5rem 0 0;">${p.title}</h3>
+                    <p style="font-size:0.9rem;color:var(--body-ink);margin:0.35rem 0 0;">${p.subtitle}</p>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="white-band" style="padding:2.25rem 0;">
+          <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;">
+            <a href="/collections/${prev.slug}" class="cat-card" style="min-width:14rem;">
+              <span class="eyebrow" style="font-size:0.625rem;color:var(--muted);">← Previous Collection</span>
+              <strong style="font-family:var(--font-serif);color:var(--sky-deep);">${prev.name}</strong>
+            </a>
+            <a href="/collections/${next.slug}" class="cat-card" style="min-width:14rem;text-align:right;">
+              <span class="eyebrow" style="font-size:0.625rem;color:var(--muted);">Next Collection →</span>
+              <strong style="font-family:var(--font-serif);color:var(--sky-deep);">${next.name}</strong>
+            </a>
+          </div>
+        </section>
+      `;
+    </script>
+  </body>
+</html>

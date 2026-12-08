@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vision &amp; Mission | LILSKY</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">Our Vision &amp; Mission</span>
+          <h1 class="serif-h1">A thoughtful &amp; sustainable world for children</h1>
+          <div class="panel-card" style="max-width:48rem;margin:2rem auto 0;">
+            <span class="eyebrow">Our Vision</span>
+            <p style="font-family:var(--font-serif);font-size:clamp(1.35rem,2.5vw,1.8rem);color:var(--sky-deep);margin:0.75rem 0 0;line-height:1.32;">
+              &ldquo;To build a thoughtful and sustainable world for children where learning, creativity, comfort and conscious living grow together.&rdquo;
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad">
+        <div class="container">
+          <span class="eyebrow">Our Mission</span>
+          <h2 class="serif-h2">Six commitments guiding everything we make</h2>
+          <div id="mission-grid" class="grid-3" style="margin-top:2.25rem;"></div>
+        </div>
+      </section>
+
+      <section class="white-band">
+        <div class="container grid-2">
+          <div class="frame-card aspect-4-3" style="background:var(--linen);">
+            <img src="/images/artisan-story.jpg" alt="Artisan hands stitching felt toys with cotton thread in natural sunlight" />
+          </div>
+          <div>
+            <span class="eyebrow">People &amp; Planet</span>
+            <h2 class="serif-h2">Handmade with dignity, designed to last</h2>
+            <p style="margin:1rem 0 0;color:var(--body-ink);">
+              Every felt animal, quiet book stitch, and smocked cotton collar carries the warmth of human hands. LILSKY is committed to partnering with local craftspeople and building meaningful employment opportunities for women artisans.
+            </p>
+            <p style="margin:0.85rem 0 0;color:var(--body-ink);">
+              By favoring wood, wool felt, organic cotton, and recyclable keepsake packaging over disposable plastic, we help parents choose calmer, longer-lasting pieces for their homes.
+            </p>
+            <div style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.85rem;">
+              <a href="/collections" class="btn-primary">See Our Craft in Collections →</a>
+              <a href="/contact" class="btn-secondary">Partner With Us</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/data.js"></script>
+    <script>
+      window.renderLilskyChrome("/mission");
+      document.getElementById("mission-grid").innerHTML = window.LILSKY.brand.mission
+        .map(
+          (m, idx) => `
+        <div class="panel-card">
+          <span class="eyebrow" style="font-size:0.65rem;">0${idx + 1}</span>
+          <h3 style="font-family:var(--font-serif);font-size:1.25rem;color:var(--sky-deep);margin:0.6rem 0 0;">${m.title}</h3>
+          <p style="font-size:0.9rem;color:var(--muted);margin:0.5rem 0 0;">${m.description}</p>
+        </div>`
+        )
+        .join("");
+    </script>
+  </body>
+</html>

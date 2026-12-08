@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Collections Lookbook | LILSKY</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">The LILSKY Lookbook</span>
+          <h1 class="serif-h1">Six thoughtful worlds for growing minds</h1>
+          <p style="margin:1rem auto 0;max-width:42rem;color:var(--body-ink);">
+            Our common promise is thoughtful childhood products — from the toys children play with to the clothes they wear.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-pad">
+        <div class="container">
+          <div id="filter-bar" class="filter-bar" role="tablist"></div>
+          <div id="collections-grid" class="grid-3" style="margin-top:2rem;"></div>
+        </div>
+      </section>
+
+      <section class="white-band">
+        <div class="container">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;">
+            <div>
+              <span class="eyebrow">Complete Category Guide</span>
+              <h2 class="serif-h2">Our collection includes</h2>
+            </div>
+            <a href="/contact" style="font-size:0.875rem;font-weight:600;color:var(--sky-deep);text-decoration:underline;text-decoration-color:var(--sky-soft);text-underline-offset:5px;">
+              Inquire about early pieces →
+            </a>
+          </div>
+          <div id="category-table" style="margin-top:1.75rem;border:1px solid var(--sky-border);border-radius:1.5rem;overflow:hidden;"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/data.js"></script>
+    <script>
+      window.renderLilskyChrome("/collections");
+      const filters = ["ALL", ...window.LILSKY.brand.pillars];
+      let activeFilter = "ALL";
+
+      function renderFilters() {
+        document.getElementById("filter-bar").innerHTML = filters
+          .map(
+            (f) =>
+              `<button type="button" class="filter-btn ${activeFilter === f ? "active" : ""}" data-filter="${f}">${
+                f === "ALL" ? "ALL COLLECTIONS" : f
+              }</button>`
+          )
+          .join("");
+
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeFilter = btn.dataset.filter;
+            renderFilters();
+            renderGrid();
+          });
+        });
+      }
+
+      function renderGrid() {
+        const items =
+          activeFilter === "ALL"
+            ? window.LILSKY.collections
+            : window.LILSKY.collections.filter((c) => c.pillar === activeFilter);
+
+        document.getElementById("collections-grid").innerHTML = items
+          .map(
+            (c) => `
+          <a href="/collections/${c.slug}" class="collection-card">
+            <div class="card-media">
+              <img src="${c.image}" alt="${c.name}" />
+              <span class="card-badge">${c.code} • ${c.pillar}</span>
+            </div>
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">${c.name}</h3>
+                <p class="card-tagline">${c.tagline}</p>
+                <p class="card-desc">${c.summary}</p>
+              </div>
+              <div class="card-footer">
+                <span>Explore Lookbook</span>
+                <span>→</span>
+              </div>
+            </div>
+          </a>`
+          )
+          .join("");
+      }
+
+      renderFilters();
+      renderGrid();
+
+      document.getElementById("category-table").innerHTML = window.LILSKY.categories
+        .map(
+          (row, idx) => `
+        <a href="/collections/${row.collectionSlug}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.75rem;align-items:center;padding:1.1rem 1.5rem;background:rgba(250,247,242,0.45);${
+            idx > 0 ? "border-top:1px solid var(--sky-mist);" : ""
+          }">
+          <div style="font-family:var(--font-serif);font-size:1.1rem;font-weight:600;color:var(--sky-deep);">${row.category}</div>
+          <div style="font-size:0.875rem;color:var(--body-ink);">${row.description}</div>
+          <div style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.14em;color:var(--sky-brand);">${row.collectionName} →</div>
+        </a>`
+        )
+        .join("");
+    </script>
+  </body>
+</html>
